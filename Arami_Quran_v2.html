@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10261f">
+<title>ئارامی قورئان</title>
+<meta name="description" content="گوێگرتن لە قورئانی پیرۆز لەگەڵ دیمەنەکانی سروشت">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Kufi+Arabic:wght@400;600&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --body: 'Noto Sans Arabic', Tahoma, Arial, sans-serif;
+  --bg: #101c18;
+  --surface: #172720;
+  --surface2: #1b3026;
+  --border: rgba(255,255,255,0.08);
+  --text: #f0f4ec;
+  --muted: #a7b7aa;
+  --accent: #c1dfaf;
+  --gold: #e0d7ae;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--body); line-height: 1.65; }
+button, select, input { font: inherit; touch-action: manipulation; }
+button, select { cursor: pointer; }
+button { color: inherit; background: none; border: 1px solid var(--border); border-radius: 12px; padding: 9px 13px; transition: background-color 0.2s, border-color 0.2s, color 0.2s; }
+button:hover, button:focus-visible { background: rgba(255,255,255,0.08); border-color: rgba(193,223,175,0.5); }
+button.primary { background: var(--accent); color: #13271d; border-color: transparent; font-weight: 600; }
+button.primary:hover { background: #d6edc8; }
+select { width: 100%; background: #203329; color: var(--text); border: 1px solid rgba(255,255,255,0.13); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+input[type="range"] { accent-color: var(--accent); width: 100%; height: 22px; cursor: pointer; direction: ltr; }
+label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px; }
+
+header { max-width: 1500px; margin: auto; padding: 18px 28px 14px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.brand { display: flex; gap: 12px; align-items: center; }
+.mark { width: 42px; height: 42px; border: 1px solid rgba(193,223,175,0.32); border-radius: 14px; display: grid; place-items: center; color: var(--accent); font-size: 24px; background: #20362a; }
+.brand h1 { font-size: 22px; margin: 0; font-weight: 700; line-height: 1.4; }
+.brand p { margin: 0; color: var(--muted); font-size: 13px; }
+.top-action { display: flex; gap: 7px; align-items: center; font-size: 14px; }
+
+.layout { max-width: 1500px; margin: auto; padding: 0 28px 28px; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 18px; align-items: start; }
+.settings { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 16px; }
+.settings h2 { font-size: 17px; margin: 0 0 12px; }
+.group { padding-bottom: 15px; margin-bottom: 15px; border-bottom: 1px solid var(--border); }
+.group:last-child { border: 0; margin: 0; padding: 0; }
+.group-title { font-size: 14px; color: var(--accent); margin: 0 0 9px; font-weight: 600; }
+.field + .field { margin-top: 11px; }
+.range-title { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 13px; }
+.range-title output { font-size: 13px; color: var(--text); direction: ltr; }
+
+.scenes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.scene { padding: 8px 4px; border: 1px solid var(--border); border-radius: 10px; background: #233a31; font-size: 12px; text-align: center; }
+.scene[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: #2a4a3c; }
+.checkrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; font-size: 13px; color: var(--muted); }
+.checkrow input { width: 17px; height: 17px; accent-color: var(--accent); }
+.reset { width: 100%; margin-top: 12px; font-size: 13px; }
+
+.display { min-width: 0; }
+.gallery-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; background: #10261f; color: #fff; border-radius: 14px; margin-bottom: 10px; border: 1px solid var(--border); }
+.gallery-bar select, .gallery-bar button { background: #f7f7ed; color: #12352a; border: 0; border-radius: 8px; padding: 7px 10px; font-size: 13px; }
+.gallery-count { font-size: 12px; color: var(--accent); margin-inline-start: auto; }
+.gallery-grid { display: none; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; max-height: 300px; overflow: auto; padding: 10px; background: #162a23; border-radius: 12px; margin-bottom: 10px; border: 1px solid var(--border); }
+.gallery-grid.open { display: grid; }
+.gallery-tile { border: 0; padding: 0; overflow: hidden; border-radius: 9px; background: #213a31; aspect-ratio: 16/10; cursor: pointer; position: relative; }
+.gallery-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gallery-tile span { position: absolute; bottom: 3px; right: 5px; background: rgba(16,38,31,0.8); color: #fff; padding: 1px 6px; border-radius: 5px; font-size: 11px; }
+.gallery-tile.selected { outline: 3px solid var(--accent); }
+
+.stage {
+  --dock-space: 74px; --head-space: 74px; --cloud: rgba(40,80,75,0.65); --op: 0.55;
+  position: relative; isolation: isolate; overflow: hidden; border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.12); height: clamp(390px, 64vh, 760px);
+  background: linear-gradient(155deg, #16372d 0%, #0d211b 55%, #081511 100%);
+  cursor: grab; container-type: inline-size;
+}
+.stage:fullscreen, .stage.theater { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; border-radius: 0; position: fixed; inset: 0; z-index: 1000; }
+.scene-layer { position: absolute; inset: 0; background-position: center; background-size: cover; background-repeat: no-repeat; z-index: -2; opacity: 0; transition: opacity 1s ease; pointer-events: none; }
+.scene-layer.active { opacity: 1; }
+.shade { position: absolute; inset: 0; background: #000; opacity: 0.34; z-index: -1; pointer-events: none; }
+#weather { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+#readingArea { position: absolute; inset: var(--head-space) 0 var(--dock-space); z-index: 2; }
+
+.verse {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(90%, 920px); max-height: 100%; overflow: visible; text-align: center;
+  padding: 6px 12px; color: #fffdf3; isolation: isolate; cursor: grab; user-select: none;
+  text-shadow: 0 3px 16px rgba(0,0,0,0.9), 0 1px 4px rgba(0,0,0,0.9);
+}
+.verse:active { cursor: grabbing; }
+.mist { position: absolute; z-index: -1; pointer-events: none; inset: -24px -52px; opacity: var(--op); filter: blur(18px); background: radial-gradient(45% 55% at 50% 50%, var(--cloud), transparent 95%); }
+.verse-text { margin: 0; line-height: 1.9; font-size: 46px; font-weight: 400; text-wrap: balance; font-family: var(--script, 'Amiri Quran', serif); max-height: 46vh; overflow-y: auto; scrollbar-width: thin; }
+[data-font="amiri"] { --script: 'Amiri Quran', 'Noto Naskh Arabic', serif; }
+[data-font="naskh"] { --script: 'Noto Naskh Arabic', serif; }
+[data-font="kufi"] { --script: 'Noto Kufi Arabic', sans-serif; }
+[data-font="sans"] { --script: 'Noto Sans Arabic', sans-serif; }
+.ayah-number { display: inline-flex; align-items: center; justify-content: center; min-width: 1.7em; height: 1.7em; padding: 0 0.25em; margin-inline-start: 0.2em; border: 2px double #f5d693; border-radius: 50%; color: #f9e4a7; background: rgba(16,39,30,0.55); font-family: 'Noto Naskh Arabic', serif; font-size: max(0.55em, 13px); line-height: 1; }
+#commentary { margin: 10px auto 0; max-width: 680px; max-height: 130px; overflow-y: auto; font-size: 15px; line-height: 1.9; color: #fffdf3; background: rgba(10,25,20,0.6); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 8px 14px; cursor: auto; user-select: text; }
+
+.signature { position: absolute; top: calc(14px + env(safe-area-inset-top)); left: calc(16px + env(safe-area-inset-left)); direction: ltr; display: flex; align-items: center; gap: 11px; color: #ffebbb; z-index: 3; pointer-events: none; --seal: 42px; }
+.seal { position: relative; width: var(--seal); height: var(--seal); display: grid; place-items: center; }
+.rosette { position: absolute; inset: -16%; border: 1px dashed rgba(255,220,145,0.65); border-radius: 50%; animation: orbit 36s linear infinite; }
+.monogram { width: 100%; height: 100%; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: radial-gradient(at 33% 12%, #225749, #082e27 60%, #041d19); border: 1px solid #fff1bb; font: 600 17px Georgia, serif; color: #ffdf94; }
+.wordmark { font: italic 600 18px Georgia, serif; color: #fff2ca; text-shadow: 0 2px 6px rgba(0,0,0,0.8); }
+@keyframes orbit { 100% { transform: rotate(360deg); } }
+
+#fsPlay { display: none; position: absolute; right: 16px; top: 14px; width: 42px; height: 42px; padding: 0; border-radius: 50%; z-index: 5; background: rgba(12,30,25,0.84); border: 1px solid rgba(255,255,255,0.2); }
+.stage:is(:fullscreen, .theater) #fsPlay { display: grid; place-items: center; }
+
+.dock { position: absolute; left: 50%; transform: translateX(-50%); bottom: 12px; z-index: 5; display: flex; align-items: center; gap: 3px; padding: 5px; border-radius: 16px; background: rgba(12,30,25,0.86); border: 1px solid rgba(255,255,255,0.16); backdrop-filter: blur(14px); max-width: calc(100% - 20px); }
+.dock button { border: 0; font-size: 13px; padding: 8px 13px; border-radius: 11px; white-space: nowrap; }
+.dock button.enabled { background: rgba(193,223,175,0.15); color: #d4f8bd; }
+.dock button[aria-expanded="true"] { background: var(--accent); color: #10261c; }
+
+.sheet { position: absolute; left: 50%; transform: translateX(-50%); bottom: 72px; z-index: 6; width: min(380px, calc(100% - 24px)); background: rgba(17,38,31,0.96); border: 1px solid rgba(255,255,255,0.16); border-radius: 18px; padding: 12px 14px; box-shadow: 0 12px 36px rgba(0,0,0,0.45); backdrop-filter: blur(14px); }
+.sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 600; color: var(--accent); }
+.sheet-head button { padding: 3px 9px; border-radius: 8px; }
+.choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+.choices button[aria-pressed="true"] { background: var(--accent); color: #10261c; border-color: transparent; }
+
+.player { margin-top: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 14px 18px; }
+.play-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.track-info { min-width: 0; flex: 1; }
+.track-info strong { display: block; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.track-info span { font-size: 12px; color: var(--muted); }
+.controls { display: flex; gap: 7px; align-items: center; direction: ltr; }
+.controls button { height: 40px; min-width: 40px; padding: 0 11px; display: grid; place-items: center; font-size: 16px; }
+.controls .main { height: 48px; width: 48px; border-radius: 50%; }
+.controls .toggle[aria-pressed="true"] { background: rgba(193,223,175,0.16); color: var(--accent); border-color: rgba(193,223,175,0.4); }
+.volume { display: flex; align-items: center; gap: 6px; width: 120px; direction: ltr; }
+.progress { display: flex; align-items: center; gap: 10px; direction: ltr; margin-top: 8px; }
+.progress span { font-size: 12px; color: var(--muted); width: 40px; text-align: center; }
+.status { font-size: 13px; color: var(--gold); margin-top: 6px; }
+
+.position-panel { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 12px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+.position-copy p { font-size: 12px; color: var(--muted); margin: 4px 0 0; }
+.positions { direction: ltr; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; width: 132px; flex: 0 0 auto; }
+.positions button { padding: 4px; font-size: 17px; border-radius: 8px; }
+.positions button[aria-pressed="true"] { background: var(--accent); color: #14251d; }
+
+.references { margin: 10px 4px; font-size: 12px; color: var(--muted); }
+.references a { color: var(--accent); }
+
+@media (max-width: 850px) {
+  header { padding: 14px 14px 10px; }
+  .layout { padding: 0 14px 20px; display: flex; flex-direction: column; gap: 12px; }
+  .display, .settings { width: 100%; }
+  .display { order: -1; }
+  .stage { height: clamp(320px, 52vh, 520px); }
+  .volume { display: none; }
+  .brand p { display: none; }
+  .dock button { padding: 7px 9px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="mark" aria-hidden="true">۞</div>
+    <div><h1>ئارامی قورئان</h1><p>قورئانی پیرۆز لە ناو دیمەنەکانی سروشت</p></div>
+  </div>
+  <button class="top-action" id="fullTop">⛶ شاشەی تەواو</button>
+</header>
+
+<main class="layout">
+  <aside class="settings" aria-label="ڕێکخستنەکان">
+    <h2>ڕێکخستنەکان</h2>
+    <div class="group">
+      <div class="group-title">تلاوەتی قورئان</div>
+      <div class="field"><label for="surah">سوورەت</label><select id="surah"></select></div>
+      <div class="field"><label for="reciter">دەنگی قاری</label><select id="reciter"></select></div>
+      <div class="field"><label for="ayah">ئایەت</label><select id="ayah"></select></div>
+    </div>
+
+    <div class="group">
+      <div class="group-title">دیمەنی سروشت</div>
+      <div class="scenes">
+        <button class="scene" data-scene="desert" aria-pressed="true">🏜️ بیابان</button>
+        <button class="scene" data-scene="snow" aria-pressed="false">❄️ بەفر</button>
+        <button class="scene" data-scene="birds" aria-pressed="false">🕊️ باڵندە</button>
+      </div>
+      <label class="checkrow" for="autoScene">گۆڕینی خۆکاری وێنە <input id="autoScene" type="checkbox"></label>
+      <div class="field"><label for="sceneInterval">ماوەی گۆڕینی وێنە</label><select id="sceneInterval"><option value="8">٨ چرکە</option><option value="15" selected>١٥ چرکە</option><option value="30">٣٠ چرکە</option><option value="60">٦٠ چرکە</option></select></div>
+      <div class="field"><div class="range-title"><span>تاریکیی وێنە</span><output id="dimOut">34%</output></div><input id="dim" type="range" min="0" max="75" value="34"></div>
+    </div>
+
+    <div class="group">
+      <div class="group-title">دیزاینی نووسین</div>
+      <div class="range-title"><span>قەبارەی نووسین</span><output id="sizeOut">46px</output></div>
+      <input id="size" type="range" min="18" max="96" value="46">
+      <label class="checkrow" for="showTafsir">پیشاندانی تەفسیر (کوردی) <input id="showTafsir" type="checkbox"></label>
+      <button class="reset" id="reset">گەڕاندنەوەی ڕێکخستنی سەرەتایی</button>
+    </div>
+  </aside>
+
+  <section class="display">
+    <div class="gallery-bar">
+      <strong>🖼️ ٢٠٠ وێنەی سروشت</strong>
+      <select id="galleryCategory">
+        <option value="all">هەموو وێنەکان (٢٠٠)</option>
+        <option value="desert">🏜️ بیابان (٧٠)</option>
+        <option value="snow">❄️ بەفر (٧٠)</option>
+        <option value="birds">🕊️ باڵندە (٦٠)</option>
+      </select>
+      <button id="galleryPrev">❮ پێشوو</button>
+      <button id="galleryNext">دواتر ❯</button>
+      <button id="galleryOpen">هەڵبژاردنی وێنە</button>
+      <button id="galleryRefresh">↻ نوێکردنەوە</button>
+      <span class="gallery-count" id="galleryCount">ئامادەکردن...</span>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+
+    <div class="stage" id="stage">
+      <div class="scene-layer active" id="sceneA"></div>
+      <div class="scene-layer" id="sceneB"></div>
+      <div class="shade" id="shade"></div>
+      <canvas id="weather" aria-hidden="true"></canvas>
+
+      <div class="signature" aria-label="Shaxawan - SH">
+        <span class="seal"><span class="rosette"></span><span class="monogram">SH</span></span>
+        <span class="wordmark">Shaxawan</span>
+      </div>
+
+      <div id="readingArea">
+        <div class="verse" id="verse" dir="rtl">
+          <div class="mist"></div>
+          <p class="verse-text" id="verseText" lang="ar" data-font="amiri">
+            <span id="ayahText">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</span>
+            <span id="ayahNumber" class="ayah-number">١</span>
+          </p>
+          <div id="commentary" hidden></div>
+        </div>
+      </div>
+
+      <button id="fsPlay" aria-label="لێدان">▶</button>
+
+      <div class="dock" id="dock">
+        <button data-panel="effects" class="enabled">🍃 جوڵە</button>
+        <button data-panel="typeface">🔤 خەت</button>
+        <button id="dockTafsir">📖 تەفسیر</button>
+        <button id="full">⛶ شاشە</button>
+      </div>
+
+      <div class="sheet" id="panel-effects" hidden>
+        <div class="sheet-head"><span>کاریگەریی کەشوهەوا</span><button data-close>✕</button></div>
+        <div class="choices" id="weatherChoices">
+          <button data-weather="none" aria-pressed="false">بێ جوڵە</button>
+          <button data-weather="rain" aria-pressed="true">🌧️ باران</button>
+          <button data-weather="snow" aria-pressed="false">❄️ بەفر</button>
+          <button data-weather="leaves" aria-pressed="false">🍃 گەڵا</button>
+        </div>
+      </div>
+
+      <div class="sheet" id="panel-typeface" hidden>
+        <div class="sheet-head"><span>جۆری فۆنت</span><button data-close>✕</button></div>
+        <div class="choices" id="fontChoices">
+          <button data-font="amiri" aria-pressed="true">Amiri Quran</button>
+          <button data-font="naskh" aria-pressed="false">Noto Naskh</button>
+          <button data-font="kufi" aria-pressed="false">Noto Kufi</button>
+          <button data-font="sans" aria-pressed="false">Noto Sans</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="player">
+      <div class="play-row">
+        <div class="track-info">
+          <strong id="nowReciter">محمد صديق المنشاوي</strong>
+          <span id="nowSurah">١. سُورَةُ ٱلْفَاتِحَةِ</span>
+        </div>
+        <div class="controls">
+          <button id="repeat" class="toggle" title="دووبارەکردنەوەی ئایەت" aria-pressed="false">↻</button>
+          <button id="prev" title="ئایەتی پێشوو">⏮</button>
+          <button id="play" class="primary main" title="لێدان">▶</button>
+          <button id="next" title="ئایەتی دواتر">⏭</button>
+        </div>
+        <div class="volume">
+          <span>🔊</span>
+          <input type="range" id="volume" min="0" max="100" value="85">
+        </div>
+      </div>
+      <div class="progress">
+        <span id="elapsed">0:00</span>
+        <input id="seek" type="range" min="0" max="100" step="0.1" value="0">
+        <span id="duration">0:00</span>
+      </div>
+      <div id="status" class="status" role="status"></div>
+    </div>
+
+    <div class="position-panel">
+      <div class="position-copy">
+        <strong>شوێنی نووسین</strong>
+        <p>بە دەست یان ماوس لەسەر شاشەکە ڕایبکێشە، یان لە دوگمەکانەوە شوێنەکە هەڵبژێرە.</p>
+      </div>
+      <div class="positions" id="positions">
+        <button data-x="15" data-y="15">↖</button><button data-x="50" data-y="15">↑</button><button data-x="85" data-y="15">↗</button>
+        <button data-x="15" data-y="50">←</button><button data-x="50" data-y="50" aria-pressed="true">•</button><button data-x="85" data-y="50">→</button>
+        <button data-x="15" data-y="85">↙</button><button data-x="50" data-y="85">↓</button><button data-x="85" data-y="85">↘</button>
+      </div>
+    </div>
+
+    <details class="references">
+      <summary>سەرچاوەکان</summary>
+      <p>دەق و تلاوەت: <a href="https://alquran.cloud/" target="_blank" rel="noopener">Al Quran Cloud</a> · تەفسیری کوردی: <a href="https://quranenc.com/" target="_blank" rel="noopener">QuranEnc</a> · وێنەکان: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a></p>
+    </details>
+  </section>
+</main>
+
+<audio id="audio" preload="metadata"></audio>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const toArNum = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+
+  const RECITERS = [
+    { id: 'ar.minshawimujawwad', name: 'محمد صديق المنشاوي (مجود)' },
+    { id: 'ar.alafasy', name: 'مشاري راشد العفاسي' },
+    { id: 'ar.abdurrahmaansudais', name: 'عبد الرحمن السديس' },
+    { id: 'ar.abdulbasitmurattal', name: 'عبد الباسط عبد الصمد' },
+    { id: 'ar.husary', name: 'محمود خليل الحصري' },
+    { id: 'ar.mahermuaiqly', name: 'ماهر المعيقلي' }
+  ];
+
+  const state = {
+    surahs: [],
+    currentSurah: 1,
+    ayahs: [],
+    ayahIdx: 0,
+    reciter: RECITERS[0].id,
+    weather: 'rain',
+    autoTimer: null
+  };
+
+  // Populate reciters
+  RECITERS.forEach(r => {
+    const o = document.createElement('option');
+    o.value = r.id; o.textContent = r.name;
+    $('reciter').appendChild(o);
+  });
+
+  // Load 114 surahs list
+  async function loadSurahs() {
+    try {
+      const res = await fetch('https://api.alquran.cloud/v1/surah');
+      const data = await res.json();
+      state.surahs = data.data || [];
+      $('surah').innerHTML = state.surahs.map(s => `<option value="${s.number}">${toArNum(s.number)}. ${s.name}</option>`).join('');
+      await loadSurah(1);
+    } catch {
+      $('status').textContent = 'نەتوانرا لیستی سوورەتەکان بار بکرێت. پەیوەندی ئینتەرنێت بپشکنە.';
+    }
+  }
+
+  async function loadSurah(num, autoPlay = false) {
+    state.currentSurah = Number(num);
+    $('status').textContent = 'بارکردنی ئایەتەکان...';
+    try {
+      const res = await fetch(`https://api.alquran.cloud/v1/surah/${num}/${state.reciter}`);
+      const data = await res.json();
+      state.ayahs = data.data?.ayahs || [];
+      $('ayah').innerHTML = state.ayahs.map((a, i) => `<option value="${i}">${toArNum(a.numberInSurah)}</option>`).join('');
+      $('nowSurah').textContent = `${toArNum(data.data.number)}. ${data.data.name}`;
+      state.ayahIdx = 0;
+      showAyah(0, autoPlay);
+      $('status').textContent = '';
+    } catch {
+      $('status').textContent = 'هەڵە لە بارکردنی سوورەتەکە.';
+    }
+  }
+
+  async function loadTafsir(surahNum, ayahNum) {
+    if (!$('showTafsir').checked) { $('commentary').hidden = true; return; }
+    $('commentary').hidden = false;
+    $('commentary').textContent = 'بارکردنی تەفسیر...';
+    try {
+      const res = await fetch(`https://quranenc.com/api/v1/translation/aya/kurdish_mokhtasar/${surahNum}/${ayahNum}`);
+      const data = await res.json();
+      $('commentary').textContent = data.result?.translation || 'تەفسیر بەردەست نەبوو.';
+    } catch {
+      $('commentary').textContent = 'نەتوانرا تەفسیر بار بکرێت.';
+    }
+  }
+
+  function showAyah(idx, autoPlay = false) {
+    if (!state.ayahs.length) return;
+    state.ayahIdx = (idx + state.ayahs.length) % state.ayahs.length;
+    const a = state.ayahs[state.ayahIdx];
+    $('ayah').value = String(state.ayahIdx);
+    $('ayahText').textContent = a.text;
+    $('ayahNumber').textContent = toArNum(a.numberInSurah);
+    $('audio').src = a.audio;
+    if (autoPlay) $('audio').play().catch(() => {});
+    loadTafsir(state.currentSurah, a.numberInSurah);
+  }
+
+  // Audio controls
+  const audio = $('audio');
+  const fmt = s => !Number.isFinite(s) ? '0:00' : `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+  function syncPlayIcon(playing) { $('play').textContent = $('fsPlay').textContent = playing ? '⏸' : '▶'; }
+  function togglePlay() {
+    if (audio.paused) audio.play().catch(() => { $('status').textContent = 'دەنگ لێ نەدرا؛ پەیوەندی ئینتەرنێت بپشکنە.'; });
+    else audio.pause();
+  }
+  $('play').onclick = $('fsPlay').onclick = togglePlay;
+  audio.onplay = () => syncPlayIcon(true);
+  audio.onpause = () => syncPlayIcon(false);
+  audio.onloadedmetadata = () => $('duration').textContent = fmt(audio.duration);
+  audio.ontimeupdate = () => {
+    $('elapsed').textContent = fmt(audio.currentTime);
+    if (audio.duration) $('seek').value = (audio.currentTime / audio.duration) * 100;
+  };
+  audio.onended = () => {
+    if ($('repeat').getAttribute('aria-pressed') === 'true') { audio.currentTime = 0; audio.play().catch(() => {}); }
+    else if (state.ayahIdx + 1 < state.ayahs.length) showAyah(state.ayahIdx + 1, true);
+    else if (state.currentSurah < 114) loadSurah(state.currentSurah + 1, true);
+  };
+  $('seek').oninput = () => { if (audio.duration) audio.currentTime = ($('seek').value / 100) * audio.duration; };
+  $('volume').oninput = () => audio.volume = $('volume').value / 100;
+  audio.volume = 0.85;
+  $('repeat').onclick = () => $('repeat').setAttribute('aria-pressed', String($('repeat').getAttribute('aria-pressed') !== 'true'));
+  $('prev').onclick = () => showAyah(state.ayahIdx - 1, !audio.paused);
+  $('next').onclick = () => showAyah(state.ayahIdx + 1, !audio.paused);
+  $('surah').onchange = () => loadSurah($('surah').value, !audio.paused);
+  $('ayah').onchange = () => showAyah(Number($('ayah').value), !audio.paused);
+  $('reciter').onchange = () => {
+    state.reciter = $('reciter').value;
+    $('nowReciter').textContent = RECITERS.find(r => r.id === state.reciter)?.name || '';
+    loadSurah(state.currentSurah, !audio.paused);
+  };
+  $('showTafsir').onchange = () => {
+    const a = state.ayahs[state.ayahIdx];
+    if (a) loadTafsir(state.currentSurah, a.numberInSurah);
+  };
+  $('dockTafsir').onclick = () => { $('showTafsir').checked = !$('showTafsir').checked; $('showTafsir').onchange(); };
+
+  // Appearance & Position
+  $('size').oninput = () => { $('verseText').style.fontSize = $('size').value + 'px'; $('sizeOut').textContent = $('size').value + 'px'; };
+  $('dim').oninput = () => { $('shade').style.opacity = ($('dim').value / 100).toFixed(2); $('dimOut').textContent = $('dim').value + '%'; };
+  function setPos(x, y) {
+    $('verse').style.left = x + '%';
+    $('verse').style.top = y + '%';
+    $('verse').style.transform = `translate(-${x}%, -${y}%)`;
+    document.querySelectorAll('#positions button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.x === String(x) && b.dataset.y === String(y))));
+  }
+  document.querySelectorAll('#positions button').forEach(b => b.onclick = () => setPos(b.dataset.x, b.dataset.y));
+
+  // Drag verse
+  let dragging = false, startX = 0, startY = 0;
+  $('verse').addEventListener('pointerdown', e => {
+    if (e.target.closest('#commentary')) return;
+    dragging = true; startX = e.clientX; startY = e.clientY;
+    $('verse').setPointerCapture(e.pointerId);
+  });
+  $('verse').addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const rect = $('readingArea').getBoundingClientRect();
+    const x = Math.max(10, Math.min(90, ((e.clientX - rect.left) / rect.width) * 100));
+    const y = Math.max(10, Math.min(90, ((e.clientY - rect.top) / rect.height) * 100));
+    setPos(Math.round(x), Math.round(y));
+  });
+  $('verse').addEventListener('pointerup', () => dragging = false);
+
+  // Fullscreen
+  async function toggleFull() {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await $('stage').requestFullscreen();
+    } catch { $('stage').classList.toggle('theater'); }
+  }
+  $('full').onclick = $('fullTop').onclick = toggleFull;
+
+  // Dock panels
+  document.querySelectorAll('.dock button[data-panel]').forEach(btn => {
+    btn.onclick = () => {
+      const target = $('panel-' + btn.dataset.panel);
+      const willOpen = target.hidden;
+      document.querySelectorAll('.sheet').forEach(s => s.hidden = true);
+      document.querySelectorAll('.dock button[data-panel]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+      if (willOpen) { target.hidden = false; btn.setAttribute('aria-expanded', 'true'); }
+    };
+  });
+  document.querySelectorAll('.sheet [data-close]').forEach(b => b.onclick = () => { b.closest('.sheet').hidden = true; });
+  document.querySelectorAll('#fontChoices button').forEach(b => b.onclick = () => {
+    $('verseText').dataset.font = b.dataset.font;
+    document.querySelectorAll('#fontChoices button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  });
+
+  // Reset
+  $('reset').onclick = () => {
+    $('size').value = 46; $('size').oninput();
+    $('dim').value = 34; $('dim').oninput();
+    setPos(50, 50);
+  };
+
+  // Canvas weather effects (rain, snow, leaves)
+  const canvas = $('weather'), ctx = canvas.getContext('2d');
+  let particles = [];
+  function resizeCanvas() { canvas.width = $('stage').clientWidth; canvas.height = $('stage').clientHeight; }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+  function initParticles() {
+    const count = state.weather === 'rain' ? 90 : state.weather === 'snow' ? 65 : state.weather === 'leaves' ? 25 : 0;
+    particles = Array.from({ length: count }, () => ({
+      x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+      r: 1.5 + Math.random() * 3, s: 1 + Math.random() * 3, d: (Math.random() - 0.5) * 1.2
+    }));
+  }
+  function tickWeather() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (state.weather !== 'none') {
+      ctx.fillStyle = state.weather === 'snow' ? 'rgba(255,255,255,0.75)' : state.weather === 'leaves' ? 'rgba(193,223,175,0.7)' : 'rgba(180,210,235,0.45)';
+      particles.forEach(p => {
+        if (state.weather === 'rain') { ctx.fillRect(p.x, p.y, 1.2, 12); p.y += p.s * 3.5; p.x += 0.6; }
+        else { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); p.y += p.s * 0.7; p.x += p.d; }
+        if (p.y > canvas.height) { p.y = -15; p.x = Math.random() * canvas.width; }
+        if (p.x > canvas.width) p.x = 0; if (p.x < 0) p.x = canvas.width;
+      });
+    }
+    requestAnimationFrame(tickWeather);
+  }
+  document.querySelectorAll('#weatherChoices button').forEach(b => b.onclick = () => {
+    state.weather = b.dataset.weather;
+    document.querySelectorAll('#weatherChoices button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    initParticles();
+  });
+  initParticles();
+  tickWeather();
+
+  // 200-image Wikimedia Commons Gallery
+  const groups = [
+    { key: 'desert', max: 70, terms: ['desert landscape dunes', 'Sahara desert landscape'] },
+    { key: 'snow', max: 70, terms: ['snowy mountain landscape', 'winter forest snow'] },
+    { key: 'birds', max: 60, terms: ['wild birds in flight', 'bird nature photography'] }
+  ];
+  const bad = /person|people|portrait|woman|man |men |child|human|nude|statue|painting|drawing|map|logo|flag|building|car |museum/i;
+  let items = [], filtered = [], selected = 0;
+
+  async function searchCommons(term, offset) {
+    const u = new URL('https://commons.wikimedia.org/w/api.php');
+    Object.entries({
+      action: 'query', generator: 'search', gsrsearch: 'filetype:bitmap ' + term,
+      gsrnamespace: 6, gsrlimit: 50, gsroffset: offset, prop: 'imageinfo',
+      iiprop: 'url|mime|size', iiurlwidth: 1600, format: 'json', origin: '*'
+    }).forEach(([k, v]) => u.searchParams.set(k, v));
+    const r = await fetch(u);
+    if (!r.ok) throw new Error('Network');
+    const d = await r.json();
+    return Object.values(d.query?.pages || {})
+      .filter(p => p.imageinfo?.[0]?.thumburl && p.imageinfo[0].width >= 900 && !bad.test(p.title))
+      .map(p => ({ url: p.imageinfo[0].thumburl, title: p.title }));
+  }
+
+  function setImage(item) {
+    if (!item) return;
+    const a = $('sceneA'), b = $('sceneB');
+    const active = a.classList.contains('active') ? a : b;
+    const other = active === a ? b : a;
+    other.style.backgroundImage = `url("${item.url.replaceAll('"', '%22')}")`;
+    other.classList.add('active'); active.classList.remove('active');
+    $('galleryCount').textContent = `${filtered.indexOf(item) + 1} / ${filtered.length} · ${items.length} وێنە`;
+    $('galleryGrid').querySelectorAll('.gallery-tile').forEach((el, i) => el.classList.toggle('selected', i === selected));
+  }
+
+  function renderGallery() {
+    const cat = $('galleryCategory').value;
+    filtered = items.filter(x => cat === 'all' || x.category === cat);
+    selected = 0;
+    $('galleryGrid').innerHTML = '';
+    filtered.forEach((f, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'gallery-tile'; btn.title = f.title;
+      const img = document.createElement('img'); img.loading = 'lazy'; img.src = f.url.replace(/width=1600/, 'width=300'); img.alt = f.title;
+      const sp = document.createElement('span'); sp.textContent = i + 1;
+      btn.append(img, sp);
+      btn.onclick = () => { selected = i; setImage(f); };
+      $('galleryGrid').appendChild(btn);
+    });
+    if (filtered.length) setImage(filtered[0]);
+  }
+
+  async function loadGallery(force = false) {
+    $('galleryCount').textContent = 'بارکردنی وێنەکان...';
+    if (!force) {
+      try {
+        const cached = JSON.parse(sessionStorage.getItem('arami_200_imgs') || 'null');
+        if (Array.isArray(cached) && cached.length) { items = cached; renderGallery(); return; }
+      } catch {}
+    }
+    try {
+      const res = await Promise.all(groups.map(async g => {
+        const seen = new Set(), out = [];
+        for (const t of g.terms) {
+          for (const off of [0, 50]) {
+            if (out.length >= g.max) break;
+            try {
+              const found = await searchCommons(t, off);
+              for (const f of found) {
+                if (!seen.has(f.title)) { seen.add(f.title); out.push({ ...f, category: g.key }); }
+                if (out.length >= g.max) break;
+              }
+            } catch { break; }
+          }
+        }
+        return out.slice(0, g.max);
+      }));
+      items = res.flat();
+      if (!items.length) throw new Error('Empty');
+      try { sessionStorage.setItem('arami_200_imgs', JSON.stringify(items)); } catch {}
+      renderGallery();
+    } catch {
+      $('galleryCount').textContent = 'پەیوەندی بە وێنەکان سەرکەوتوو نەبوو';
+    }
+  }
+
+  $('galleryCategory').onchange = renderGallery;
+  document.querySelectorAll('.scene').forEach(b => b.onclick = () => {
+    $('galleryCategory').value = b.dataset.scene;
+    document.querySelectorAll('.scene').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    renderGallery();
+  });
+  $('galleryOpen').onclick = () => {
+    $('galleryGrid').classList.toggle('open');
+    $('galleryOpen').textContent = $('galleryGrid').classList.contains('open') ? 'داخستنی وێنەکان' : 'هەڵبژاردنی وێنە';
+  };
+  $('galleryPrev').onclick = () => { if (filtered.length) { selected = (selected - 1 + filtered.length) % filtered.length; setImage(filtered[selected]); } };
+  $('galleryNext').onclick = () => { if (filtered.length) { selected = (selected + 1) % filtered.length; setImage(filtered[selected]); } };
+  $('galleryRefresh').onclick = () => loadGallery(true);
+
+  function syncAuto() {
+    clearInterval(state.autoTimer);
+    if ($('autoScene').checked) state.autoTimer = setInterval(() => $('galleryNext').click(), Number($('sceneInterval').value) * 1000);
+  }
+  $('autoScene').onchange = $('sceneInterval').onchange = syncAuto;
+
+  loadSurahs();
+  loadGallery(false);
+})();
+</script>
+</body>
+</html>
